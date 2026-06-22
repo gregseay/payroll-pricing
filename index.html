@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payroll Pricing | Cornerstone CPA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E2C56;
+    --navy-deep:#0A2342;
+    --ink:#1A2B40;
+    --slate:#5C6B80;
+    --bg:#F6F7F9;
+    --surface:#FFFFFF;
+    --line:#E3E7ED;
+    --navy-tint:#EEF2F8;
+    --accent:#2E5E97;
+    --accent-soft:#DCE6F2;
+    --good:#2F7A57;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(14,44,86,.04), 0 8px 28px rgba(14,44,86,.06);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:inherit;font-weight:600;font-size:15px;
+    padding:11px 20px;border-radius:10px;border:1px solid transparent;
+    cursor:pointer;text-decoration:none;transition:transform .12s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--navy);color:#fff;}
+  .btn-primary:hover{background:var(--navy-deep);transform:translateY(-1px);}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--navy);}
+
+  /* ---- hero ---- */
+  .hero{padding:66px 0 34px;}
+  .eyebrow{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 16px;}
+  h1{
+    font-family:"Fraunces", Georgia, serif;
+    font-weight:500;font-size:clamp(38px,6vw,62px);line-height:1.03;
+    letter-spacing:-.015em;color:var(--navy-deep);margin:0 0 18px;
+  }
+  .hero p.lede{font-size:clamp(18px,2.4vw,21px);color:var(--slate);max-width:46ch;margin:0;}
+
+  /* ---- quote builder ---- */
+  .builder{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:30px 30px 28px;margin:0 0 8px;
+  }
+  .builder h2{font-family:inherit;font-size:15px;font-weight:600;color:var(--navy);margin:0 0 4px;letter-spacing:.01em;}
+  .builder .hint{font-size:14px;color:var(--slate);margin:0 0 22px;}
+  .freq-note{font-size:12.5px;color:var(--slate);margin:18px 0 0;line-height:1.45;}
+  .qrow{display:flex;flex-wrap:wrap;gap:26px;}
+  .qblock{flex:1 1 320px;min-width:260px;}
+  .qlabel{font-size:13px;font-weight:600;color:var(--ink);margin:0 0 10px;}
+  .qlabel span.note{font-weight:400;color:var(--slate);font-size:12px;}
+  .selectwrap{position:relative;}
+  .selectwrap::after{
+    content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;
+    border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);
+    transform:translateY(-65%) rotate(45deg);pointer-events:none;
+  }
+  .selectwrap select{
+    width:100%;font-family:inherit;font-size:16px;font-weight:500;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:13px 42px 13px 16px;cursor:pointer;appearance:none;-webkit-appearance:none;
+    transition:border-color .14s ease, box-shadow .14s ease;
+  }
+  .selectwrap select:hover{border-color:var(--navy);}
+  .selectwrap select:focus-visible{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(14,44,86,.12);}
+
+  /* ---- plans ---- */
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:30px 0 8px;}
+  .plan{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;
+  }
+  .plan-head{background:var(--navy);color:#fff;padding:18px 20px 16px;}
+  .plan-name{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:21px;letter-spacing:-.01em;margin:0;}
+  .plan-tag{font-size:13.5px;color:#C6D4E8;margin:5px 0 0;line-height:1.35;}
+  .plan-body{padding:20px;display:flex;flex-direction:column;gap:16px;flex:1;}
+  .who{font-size:14px;color:var(--slate);margin:0;line-height:1.45;}
+  .price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-height:46px;}
+  .price .amt{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:40px;line-height:1;color:var(--navy-deep);letter-spacing:-.02em;transition:opacity .18s ease;}
+  .price .per{font-size:14px;color:var(--slate);font-weight:500;}
+  .price.custom .amt{font-size:27px;}
+  .subnote{font-size:12.5px;color:var(--slate);margin:-8px 0 0;min-height:16px;}
+  .subnote.accent{color:var(--accent);font-weight:500;}
+  .split{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:9px;}
+  .split .line{font-size:13.5px;line-height:1.4;}
+  .split .k{font-weight:600;color:var(--navy);display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1px;}
+  .split .v{color:var(--ink);}
+  .plan .btn{margin-top:auto;width:100%;}
+
+  /* ---- menu ---- */
+  .section{padding:54px 0;}
+  .section-head{max-width:60ch;margin:0 0 26px;}
+  .section-head h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:clamp(26px,3.6vw,34px);color:var(--navy-deep);letter-spacing:-.01em;margin:0 0 10px;}
+  .section-head p{font-size:16.5px;color:var(--slate);margin:0;}
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .menu-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 8px;box-shadow:var(--shadow);}
+  .menu-card h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 14px;}
+  .menu-item{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--line);}
+  .menu-item:first-of-type{border-top:none;}
+  .menu-item .desc{font-size:14.5px;color:var(--ink);line-height:1.4;}
+  .menu-item .cost{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:17px;color:var(--navy-deep);white-space:nowrap;}
+  .menu-item .cost.free{color:var(--good);font-size:14px;font-family:"Figtree",sans-serif;font-weight:600;align-self:center;}
+
+  /* ---- one-time setup ---- */
+  .setup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .setup-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;box-shadow:var(--shadow);}
+  .setup-card .label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 12px;}
+  .setup-card .fee{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:34px;color:var(--navy-deep);letter-spacing:-.02em;margin:0 0 12px;line-height:1;}
+  .setup-card .fee small{font-family:"Figtree",sans-serif;font-size:13px;font-weight:500;color:var(--slate);letter-spacing:0;white-space:nowrap;}
+  .setup-card .desc{font-size:14px;color:var(--slate);line-height:1.45;margin:0;}
+
+  /* ---- promise ---- */
+  .promise{background:var(--navy);color:#fff;border-radius:18px;padding:40px 44px;display:flex;gap:30px;align-items:center;flex-wrap:wrap;}
+  .promise .seal{width:54px;height:54px;flex:none;}
+  .promise .txt{flex:1;min-width:260px;}
+  .promise h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:26px;margin:0 0 8px;letter-spacing:-.01em;}
+  .promise p{margin:0;color:#C6D4E8;font-size:16.5px;max-width:60ch;}
+
+  /* ---- fine print / footer ---- */
+  .fineprint{padding:36px 0 60px;}
+  .fineprint ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 30px;}
+  .fineprint li{font-size:13.5px;color:var(--slate);line-height:1.45;padding-left:18px;position:relative;}
+  .fineprint li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent);}
+
+  @media (max-width:980px){
+    .plans{grid-template-columns:repeat(2,1fr);}
+    .menu-grid{grid-template-columns:1fr;}
+    .setup-grid{grid-template-columns:1fr;}
+    .fineprint ul{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    body{font-size:16px;}
+    .plans{grid-template-columns:1fr;}
+    .hero{padding:44px 0 24px;}
+    .builder{padding:22px 18px;}
+    .promise{padding:30px 24px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <!-- QUOTE BUILDER -->
+    <div class="builder" role="group" aria-label="Build your quote">
+      <h2>Build your quote</h2>
+      <p class="hint">Tell us two things and your prices update below.</p>
+      <div class="qrow">
+        <div class="qblock">
+          <label class="qlabel" for="bandSelect">How many people do you pay?</label>
+          <div class="selectwrap">
+            <select id="bandSelect" aria-label="Number of people you pay">
+              <option value="1-5">1 to 5</option>
+              <option value="6-10">6 to 10</option>
+              <option value="11-20">11 to 20</option>
+              <option value="21-35">21 to 35</option>
+              <option value="36+">36 or more</option>
+            </select>
+          </div>
+        </div>
+        <div class="qblock">
+          <label class="qlabel" for="freqSelect">How often do you pay them?</label>
+          <div class="selectwrap">
+            <select id="freqSelect" aria-label="How often you run payroll">
+              <option value="0">Weekly</option>
+              <option value="1" selected>Every 2 weeks (or twice a month)</option>
+              <option value="2">Monthly</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <p class="freq-note">How often you pay only changes Review &amp; Approve and Full-Service. Autopilot and On-Call stay a flat monthly rate.</p>
+    </div>
+  </div>
+</header>
+
+<!-- PLANS -->
+<main class="wrap">
+  <div class="plans">
+
+    <!-- ON-CALL -->
+    <div class="plan">
+      <div class="plan-head">
+        <p class="plan-name">On-Call</p>
+        <p class="plan-tag">You run payroll, we're your backstop</p>
+      </div>
+      <div class="plan-body">
+        <p class="who">For owners who like doing it themselves and just want an expert a phone call away.</p>
+        <div class="price"><span class="amt">$39</span><span class="per">/ month</span></div>
+        <p class="subnote">Same price whatever your size or pay frequency. Or skip the monthly and pay only when you need us.</p>
+        <div class="split">
+          <div class="line"><span class="k">You</span><span class="v">Run every payroll yourself.</span></div>
+          <div class="line"><span class="k">We</span><span class="v">Answer your questions, and handle one-off jobs at a flat price (see menu below).</span></div>
+        </div>
+        <a class="btn btn-ghost" href="#contact">Get started</a>
+      </div>
+    </div>
+
+    <!-- AUTOPILOT -->
+    <div class="plan">
+      <div class="plan-head">
+        <p class="plan-name">Autopilot</p>
+        <p class="plan-tag">We set it up, then it runs itself</p>
+      </div>
+      <div class="plan-body">
+        <p class="who">For steady, salaried teams whose pay rarely changes from one run to the next.</p>
+        <div class="price" id="price-autopilot"><span class="amt">$49</span><span class="per">/ month</span></div>
+        <p class="subnote accent" id="note-autopilot">Plus a one-time setup fee</p>
+        <div class="split">
+          <div class="line"><span class="k">You</span><span class="v">Nothing, month to month.</span></div>
+          <div class="line"><span class="k">We</span><span class="v">Set up your payroll to run on its own, and take care of year-end W-2s.</span></div>
+        </div>
+        <a class="btn btn-ghost" href="#contact">Get started</a>
+      </div>
+    </div>
+
+    <!-- REVIEW & APPROVE -->
+    <div class="plan">
+      <div class="plan-head">
+        <p class="plan-name">Review &amp; Approve</p>
+        <p class="plan-tag">You enter it, we double-check it</p>
+      </div>
+      <div class="plan-body">
+        <p class="who">For teams happy to enter their own hours but who want a second set of eyes before pay goes out.</p>
+        <div class="price" id="price-review"><span class="amt">$99</span><span class="per">/ month</span></div>
+        <p class="subnote accent" id="note-review">Plus a one-time setup fee</p>
+        <div class="split">
+          <div class="line"><span class="k">You</span><span class="v">Enter hours and pay.</span></div>
+          <div class="line"><span class="k">We</span><span class="v">Check every run before it processes, and handle year-end.</span></div>
+        </div>
+        <a class="btn btn-ghost" href="#contact">Get started</a>
+      </div>
+    </div>
+
+    <!-- FULL-SERVICE -->
+    <div class="plan">
+      <div class="plan-head">
+        <p class="plan-name">Full-Service</p>
+        <p class="plan-tag">Hand it over, we do all of it</p>
+      </div>
+      <div class="plan-body">
+        <p class="who">For owners who want payroll completely off their plate, start to finish.</p>
+        <div class="price" id="price-full"><span class="amt">$169</span><span class="per">/ month</span></div>
+        <p class="subnote accent" id="note-full">Plus a one-time setup fee</p>
+        <div class="split">
+          <div class="line"><span class="k">You</span><span class="v">Send us hours and any changes.</span></div>
+          <div class="line"><span class="k">We</span><span class="v">Enter and run every payroll for you, and handle year-end.</span></div>
+        </div>
+        <a class="btn btn-ghost" href="#contact">Get started</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ONE-TIME SETUP -->
+<section class="section" style="padding-bottom:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>One-time setup</h2>
+      <p>A single onboarding fee applies whenever we set up your payroll in Gusto. It depends on your situation, not which plan you pick. On-Call clients who already run their own Gusto skip this entirely.</p>
+    </div>
+    <div class="setup-grid">
+
+      <div class="setup-card">
+        <p class="label">Beginning of year</p>
+        <p class="fee">$350</p>
+        <p class="desc">A fresh start, any team size. We build your account from scratch, with no past pay history to load.</p>
+      </div>
+
+      <div class="setup-card">
+        <p class="label">Mid-year switch</p>
+        <p class="fee" id="setup-midyear">$450</p>
+        <p class="desc">Moving to us partway through the year. We also enter your year-to-date pay so your W-2s and quarterly filings come out right. Scales with your team size.</p>
+      </div>
+
+      <div class="setup-card">
+        <p class="label">Brand-new employer</p>
+        <p class="fee">$680 <small>+ $250 / extra state</small></p>
+        <p class="desc">Running payroll for the very first time. Includes registering your home state's withholding and unemployment accounts, confirming your federal EIN and deposit schedule, building Gusto, setting your pay schedule, and validating a clean first run.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ONE-OFF MENU -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Need one-off help?</h2>
+      <p>Whether you're on a monthly plan or just on call, here's what specific jobs cost. Every price is flat and quoted before we start, so you always say yes to a number, not a mystery.</p>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <h3>Setup &amp; changes</h3>
+        <div class="menu-item"><span class="desc">Set up or change your pay schedule</span><span class="cost">$75</span></div>
+        <div class="menu-item"><span class="desc">Add a new pay item, deduction, or reimbursement</span><span class="cost">$50</span></div>
+        <div class="menu-item"><span class="desc">Set up benefits, retirement, or wage garnishment</span><span class="cost">$95</span></div>
+        <div class="menu-item"><span class="desc">Run an extra payroll (bonus, commission, off-schedule)</span><span class="cost">$75</span></div>
+        <div class="menu-item"><span class="desc">Register for payroll taxes in a new state</span><span class="cost">$250</span></div>
+        <div class="menu-item"><span class="desc">Initial Gusto setup for a new client</span><span class="cost">From $350</span></div>
+      </div>
+
+      <div class="menu-card">
+        <h3>Fixes</h3>
+        <div class="menu-item"><span class="desc">Fix or undo a payroll run</span><span class="cost">$150</span></div>
+        <div class="menu-item"><span class="desc">If the mistake was ours, we fix it</span><span class="cost free">Free</span></div>
+        <div class="menu-item"><span class="desc">Correct a W-2</span><span class="cost">$95 each</span></div>
+        <div class="menu-item"><span class="desc">Amend a payroll tax return</span><span class="cost">From $250</span></div>
+      </div>
+
+      <div class="menu-card">
+        <h3>Notices &amp; year-end</h3>
+        <div class="menu-item"><span class="desc">Respond to a tax notice or letter</span><span class="cost">From $150</span></div>
+        <div class="menu-item"><span class="desc">Sit-down payroll help session (up to 1 hour)</span><span class="cost">$135</span></div>
+        <div class="menu-item"><span class="desc">Year-end cleanup and W-2 prep</span><span class="cost">From $200</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section class="wrap" id="contact">
+  <div class="promise">
+    <svg class="seal" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle cx="24" cy="24" r="21" stroke="#A9C5E6" stroke-width="2"/>
+      <path d="M15 24.5 L21 30.5 L33 17.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="txt">
+      <h2>Questions are always free.</h2>
+      <p>Anything we actually do is a flat price from the menu, quoted and approved before we begin. No hourly billing, no watching the clock, no surprise invoices.</p>
+    </div>
+    <a class="btn btn-primary" href="#contact" style="background:#fff;color:var(--navy);">Get a recommendation</a>
+  </div>
+</section>
+
+<!-- FINE PRINT -->
+<section class="section fineprint">
+  <div class="wrap">
+    <ul>
+      <li>Payroll software (Gusto) is billed separately, directly by Gusto. It handles your deposits, tax filings, and tax payments.</li>
+      <li>Prices shown are for paying your team weekly, every two weeks, or twice a month. We'll confirm your exact price before you sign up.</li>
+      <li>Paying 36 or more people? We'll put together a custom quote built around your team.</li>
+      <li>State agencies may charge their own registration fees. Those are passed through at cost and always shown separately.</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  // Pricing model. Frequency index: 0 = weekly, 1 = every 2 weeks / twice a month, 2 = monthly.
+  var PRICING = {
+    autopilot: { flat: true,  bands: { '1-5':49, '6-10':69, '11-20':99, '21-35':139, '36+':'custom' } },
+    review:    { flat: false, bands: {
+        '1-5':[149,99,75], '6-10':[219,145,109], '11-20':[299,199,149],
+        '21-35':[419,279,209], '36+':['custom','custom','custom'] } },
+    full:      { flat: false, bands: {
+        '1-5':[269,169,119], '6-10':[379,239,169], '11-20':[575,359,249],
+        '21-35':[779,489,339], '36+':['custom','custom','custom'] } }
+  };
+
+  var MIDYEAR = { '1-5':450, '6-10':650, '11-20':900, '21-35':1250, '36+':'custom' };
+
+  var state = { band: '1-5', freq: 1 };
+
+  function lookup(plan){
+    var p = PRICING[plan];
+    var val = p.bands[state.band];
+    if (p.flat) return val;
+    return val[state.freq];
+  }
+
+  function renderPrice(elId, value){
+    var el = document.getElementById(elId);
+    var isCustom = (value === 'custom');
+    el.classList.toggle('custom', isCustom);
+    if (isCustom){
+      el.innerHTML = '<span class="amt">Let\'s talk</span>';
+    } else {
+      el.innerHTML = '<span class="amt">$' + value + '</span><span class="per">/ month</span>';
+    }
+    var amt = el.querySelector('.amt');
+    amt.style.opacity = '0';
+    requestAnimationFrame(function(){ amt.style.opacity = '1'; });
+  }
+
+  function render(){
+    renderPrice('price-autopilot', lookup('autopilot'));
+    renderPrice('price-review', lookup('review'));
+    renderPrice('price-full', lookup('full'));
+
+    var custom = (state.band === '36+');
+    var setupNote = custom ? 'Custom quote for larger teams' : 'Plus a one-time setup fee';
+    document.getElementById('note-autopilot').textContent = setupNote;
+    document.getElementById('note-review').textContent = setupNote;
+    document.getElementById('note-full').textContent = setupNote;
+
+    var mid = MIDYEAR[state.band];
+    document.getElementById('setup-midyear').textContent = (mid === 'custom') ? 'Custom' : '$' + mid.toLocaleString('en-US');
+  }
+
+  function wireSelect(id, key){
+    var sel = document.getElementById(id);
+    sel.addEventListener('change', function(){
+      state[key] = (key === 'freq') ? parseInt(sel.value,10) : sel.value;
+      render();
+    });
+  }
+
+  wireSelect('bandSelect','band');
+  wireSelect('freqSelect','freq');
+  render();
+</script>
+
+</body>
+</html>
